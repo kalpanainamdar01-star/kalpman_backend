@@ -4,12 +4,12 @@
   "description": "All Allurel REST API",
   "main": "dist/src/server.js",
   "scripts": {
-    "build": "tsc",
+    "build": "prisma generate --config prisma7.config.ts && tsc",
     "test": "npm run typecheck",
     "dev": "tsx watch src/server.ts",
     "start": "node dist/src/server.js",
     "typecheck": "tsc --noEmit",
-    "db:generate": "prisma generate",
+    "db:generate": "prisma generate --config prisma7.config.ts",
     "db:migrate": "prisma migrate dev",
     "db:seed:admin": "tsx prisma/seed-admin.ts"
   },
@@ -51,5 +51,8 @@
     "prisma": "^7.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
